@@ -1,0 +1,15 @@
+{
+  "name": "vertlauncher",
+  "version": "1.0.0",
+  "author": "RSCx_Python",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "package": "electron-packager . VertLauncher --platform=win32 --arch=x64 --asar --prune=true --ignore=\"^/(release|FileViewr-App|\\.git)\" --icon=iconNEW.ico --out=release --overwrite",
+    "build": "powershell -Command \"New-Item -ItemType Directory -Force -Path '_stage' | Out-Null; Copy-Item -Path '*.html','*.css','*.js','package.json','*.ico','*.png' -Destination '_stage' -Force; npx @electron/asar pack '_stage' 'release\\VertLauncher-win32-x64\\resources\\app.asar'; Remove-Item '_stage' -Recurse -Force\""
+  },
+  "devDependencies": {
+    "electron": "^33.4.11",
+    "electron-packager": "^17.1.2"
+  }
+}

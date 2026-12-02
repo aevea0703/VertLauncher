@@ -1,0 +1,95 @@
+body{
+    background-color: #1f1f1f;
+    font-family: 'Roboto', sans-serif;
+}
+
+/* Locks the container to the screen center and shifts it slightly down */
+.loader-container {
+  position: fixed;
+  top: 70%; /* 50% is dead center; increase to push further down */
+  left: 49%;
+  transform: translate(-50%, -50%);
+  z-index: 9999;
+}
+
+.loader {
+  width: 48px;
+  height: 48px;
+  border: 5px solid #e2e8f0;
+  border-top-color: #3b82f6;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loader {
+    animation: none;
+    border-top-color: #94a3b8;
+  }
+}
+
+#l-title{
+    font-family: Roboto;
+    color: #cfcfcf;
+    position: fixed;
+    top: 30%; /* 50% is dead center; increase to push further down */
+    left: 49%;
+    transform: translate(-50%, -50%);
+    z-index: 9999;
+}
+
+#l-image{
+    width: 70px;
+    position: fixed;
+    top: 20%; /* 50% is dead center; increase to push further down */
+    left: 49%;
+    transform: translate(-50%, -50%);
+    z-index: 9999;
+}
+
+#l-image,
+#l-title,
+.loader-container {
+  transition: opacity 0.4s ease;
+}
+
+.fade-out {
+  opacity: 0;
+  pointer-events: none;
+}
+
+#select-media-btn{
+    background-color:mediumpurple ;
+    border-style: solid;
+    border-radius: 10px;
+    width: 150px;
+    height: 40px;
+    font-family: Roboto;
+    font-weight: bold;
+}
+
+#select-media-btn:hover{
+    cursor: pointer;
+}
+
+#file-info{
+    font-family: Roboto;
+    color: white;
+}

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VertLauncher</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Custom Loading Screen Overlay -->
+  <div id="splash-screen">
+    <img src="iconNEW.png" id="l-image" alt="VertLauncher Logo">
+    <h1 id="l-title">VertLauncher</h1>
+    <div class="loader-container" role="status" aria-live="polite">
+      <div class="loader"></div>
+      <span class="sr-only">Loading...</span>
+    </div>
+  </div>
+
+  <!-- Your Main App Content -->
+  <main id="app">
+    <button id="select-media-btn">Select Media</button>
+    <!-- 1. The visible custom button -->
+
+    <!-- 2. The hidden file input restricted to media files -->
+    <input
+      type="file"
+      id="media-input"
+      accept="image/*,video/*,audio/*"
+      style="display: none;"
+    />
+
+    <p id="file-info">No file chosen</p>
+
+    <script>
+      const selectBtn = document.getElementById('select-media-btn');
+      const mediaInput = document.getElementById('media-input');
+      const fileInfo = document.getElementById('file-info');
+
+      let mediaUrl = null; // Stores the temporary URL for the uploaded file
+
+      selectBtn.addEventListener('click', () => {
+        if (mediaUrl) {
+          // If a file is already loaded, open it in a new tab
+          window.open(mediaUrl, '_blank');
+        } else {
+          // Otherwise, open the file picker
+          mediaInput.click();
+        }
+      });
+
+      mediaInput.addEventListener('change', (event) => {
+        const file = event.target.files[0];
+        if (file) {
+          // Clean up the previous URL if one existed to save memory
+          if (mediaUrl) URL.revokeObjectURL(mediaUrl);
+
+          // Create a temporary local URL for the browser to play
+          mediaUrl = URL.createObjectURL(file);
+
+          fileInfo.textContent = `Selected: ${file.name} (${file.type})`;
+          selectBtn.innerText = "Launch Media";
+        }
+      });
+    </script>
+
+
+  </main>
+
+
+
+  <script src="script.js"></script>
+</body>
+</html>
